@@ -31,14 +31,18 @@
     "test": "vitest run",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
     "prepack": "pnpm build",
+    "prepublishOnly": "pnpm check",
     "changeset": "changeset",
-    "changeset:version": "changeset version"
+    "changeset:version": "changeset version",
+    "release:publish": "tsx ./scripts/publish-release.ts",
+    "release:publish:preview": "tsx ./scripts/publish-preview-release.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "latest",
     "@changesets/cli": "latest",
     "@types/node": "latest",
     "rolldown": "latest",
+    "tsx": "latest",
     "typescript": "latest",
     "vitest": "latest"
   }
