@@ -1,0 +1,45 @@
+{
+  "name": "plasticine-ts-library-template",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A pnpm-based TypeScript library template with minimal Claude Code guidance.",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "packageManager": "pnpm@10.8.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm run clean && rolldown -c && tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "dev": "rolldown -c -w",
+    "lint": "biome check .",
+    "lint:fix": "biome check . --write",
+    "format": "biome format . --write",
+    "format:check": "biome format .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
+    "prepack": "pnpm build",
+    "changeset": "changeset",
+    "changeset:version": "changeset version"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "latest",
+    "@changesets/cli": "latest",
+    "@types/node": "latest",
+    "rolldown": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}
